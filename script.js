@@ -1,6 +1,5 @@
-
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getFirestore, collection, addDoc, query, where, getDocs, getCountFromServer } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { getFirestore, collection, addDoc, getDocs, query, where, getCountFromServer } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
 // REPLACE WITH YOUR FIREBASE CONFIG
 
@@ -19,38 +18,53 @@ const db = getFirestore(app);
 
 const form = document.getElementById("contactForm");
 const currentCount = document.getElementById("currentCount");
-const statusText = document.getElementById("status");
+const modal = document.getElementById("successModal");
+const modalText = document.getElementById("successText");
+const audio = document.getElementById("successAudio");
 
+// Live counter
 async function loadCount() {
   const coll = collection(db, "contacts2026");
   const snapshot = await getCountFromServer(coll);
   currentCount.textContent = snapshot.data().count;
 }
-
 loadCount();
+
+// Close modal
+window.closeModal = () => {
+  modal.classList.remove("show");
+  modal.classList.add("hidden");
+};
 
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
-
   const name = document.getElementById("fullname").value.trim();
   const phone = document.getElementById("phone").value.trim();
   const agree = document.getElementById("agree").checked;
 
-  if (!agree) return alert("You must agree to terms.");
+  if (!agree) {
+    alert("You must agree to the terms first.");
+    return;
+  }
 
-  // check duplicate
-  const q = query(collection(db, "contacts2026"), where("phone", "==", phone));
-  const existing = await getDocs(q);
-  if (!existing.empty) return alert("Number already submitted.");
+  // Check duplicates
+  const collRef = collection(db, "contacts2026");
+  const q = query(collRef, where("phone", "==", phone));
+  const qSnap = await getDocs(q);
+  if (!qSnap.empty) {
+    alert("This number is already saved!");
+    return;
+  }
 
-  // reCAPTCHA check
-  const recaptcha = grecaptcha.getResponse();
-  if (recaptcha.length === 0) return alert("Please verify reCAPTCHA.");
+  // Save contact
+  await addDoc(collRef, { name, phone, time: new Date() });
 
-  await addDoc(collection(db, "contacts2026"), { name, phone, time: new Date() });
+  // Show success modal + play audio
+  modalText.textContent = `Thank you ${name}! Your contact has been saved.`;
+  modal.classList.remove("hidden");
+  setTimeout(() => modal.classList.add("show"), 50);
+  audio.play();
 
-  statusText.classList.remove("hidden");
   form.reset();
-  grecaptcha.reset();
   loadCount();
 });

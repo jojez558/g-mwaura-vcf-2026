@@ -1,3 +1,11 @@
 body {
   background: radial-gradient(circle at center, #020617 10%, #000000 90%);
 }
+
+#successModal div {
+  transform: scale(0);
+}
+
+#successModal.show div {
+  transform: scale(1);
+}
