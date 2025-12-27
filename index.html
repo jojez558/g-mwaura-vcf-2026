@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>G. Mwaura VCF – 2026</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-br from-slate-900 via-black to-slate-900 min-h-screen flex items-center justify-center">
+
+  <div
+    class="bg-white/10 backdrop-blur-xl border border-white/20 shadow-2xl rounded-2xl p-6 sm:p-8 w-full max-w-md text-white">
+
+    <h1 class="text-3xl font-bold text-center mb-2">
+      G. Mwaura VCF – 2026
+    </h1>
+
+    <p class="text-center text-gray-300 mb-6">
+      Safely share your contact to connect, grow and network this year.
+    </p>
+
+    <div class="grid grid-cols-2 gap-4 mb-6">
+      <div class="bg-white/10 rounded-xl p-4 text-center">
+        <p class="text-sm text-gray-300">Current Contacts</p>
+        <p id="currentCount" class="text-2xl font-bold">0</p>
+      </div>
+
+      <div class="bg-white/10 rounded-xl p-4 text-center">
+        <p class="text-sm text-gray-300">Target Contacts</p>
+        <p class="text-2xl font-bold">1000</p>
+      </div>
+    </div>
+
+    <form id="contactForm" class="space-y-4">
+
+      <div>
+        <label class="block text-sm mb-1">Full Name</label>
+        <input id="fullname" type="text" placeholder="Enter your full name"
+          class="w-full px-4 py-2 rounded-xl bg-white/10 border border-white/20 focus:outline-none" required />
+      </div>
+
+      <div>
+        <label class="block text-sm mb-1">WhatsApp Number</label>
+        <input id="phone" type="tel" placeholder="e.g. +254712345678"
+          class="w-full px-4 py-2 rounded-xl bg-white/10 border border-white/20 focus:outline-none" required />
+      </div>
+
+      <div class="flex items-start gap-2">
+        <input id="agree" type="checkbox" required>
+        <label class="text-xs text-gray-300">
+          I agree that my number may be stored for networking purposes and I accept the Terms & Privacy Policy.
+        </label>
+      </div>
+
+      <button type="submit" class="w-full py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 transition font-semibold">
+        Submit My Contact
+      </button>
+    </form>
+
+    <button class="mt-4 w-full py-2 rounded-xl bg-blue-500 hover:bg-blue-600 transition font-semibold"
+      onclick="window.open('https://chat.whatsapp.com/BfFFkO1oqaJ2t3nNKGb4gn', '_blank')">
+      Join Official WhatsApp Group
+    </button>
+
+    <p id="status" class="text-center text-sm mt-4 text-green-300 hidden">
+      ✔ Contact submitted successfully and counted
+    </p>
+
+    <hr class="my-6 border-white/20">
+
+    <p class="text-center text-xs text-gray-400">
+      This platform is free, fair and for networking only. No spam. No resale of contacts.
+      <br><br>
+      © 2026 G. Mwaura — All Rights Reserved
+    </p>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+
+</html>
