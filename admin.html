@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>G. Mwaura VCF Admin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-900 min-h-screen text-white">
+
+  <div class="container mx-auto p-6">
+    <h1 class="text-3xl font-bold mb-4 text-center">Admin Dashboard – 2026</h1>
+
+    <div class="mb-4 flex justify-between">
+      <input type="text" id="searchInput" placeholder="Search by name or phone"
+        class="px-4 py-2 rounded-xl text-black w-1/2">
+      <button id="exportBtn" class="px-4 py-2 rounded-xl bg-green-500 hover:bg-green-600">Export CSV</button>
+    </div>
+
+    <table class="w-full text-left border-collapse" id="contactsTable">
+      <thead>
+        <tr class="border-b border-gray-500">
+          <th class="p-2">Full Name</th>
+          <th class="p-2">Phone</th>
+          <th class="p-2">Submitted At</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script type="module" src="admin.js"></script>
+</body>
+
+</html>

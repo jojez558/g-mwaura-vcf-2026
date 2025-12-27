@@ -1,11 +1,6 @@
-// Firebase SDK
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import {
-  getFirestore,
-  collection,
-  addDoc,
-  getCountFromServer
-} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { getFirestore, collection, addDoc, query, where, getDocs, getCountFromServer } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
 // REPLACE WITH YOUR FIREBASE CONFIG
 
@@ -19,7 +14,6 @@ const firebaseConfig = {
   measurementId: "G-VP5HPNE3JT"
 };
 
-
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
@@ -27,7 +21,6 @@ const form = document.getElementById("contactForm");
 const currentCount = document.getElementById("currentCount");
 const statusText = document.getElementById("status");
 
-// update live count
 async function loadCount() {
   const coll = collection(db, "contacts2026");
   const snapshot = await getCountFromServer(coll);
@@ -43,23 +36,21 @@ form.addEventListener("submit", async (e) => {
   const phone = document.getElementById("phone").value.trim();
   const agree = document.getElementById("agree").checked;
 
-  if (!agree) {
-    alert("You must agree to the terms first.");
-    return;
-  }
+  if (!agree) return alert("You must agree to terms.");
 
-  if (phone.length < 7) {
-    alert("Enter a valid phone number");
-    return;
-  }
+  // check duplicate
+  const q = query(collection(db, "contacts2026"), where("phone", "==", phone));
+  const existing = await getDocs(q);
+  if (!existing.empty) return alert("Number already submitted.");
 
-  await addDoc(collection(db, "contacts2026"), {
-    name,
-    phone,
-    time: new Date()
-  });
+  // reCAPTCHA check
+  const recaptcha = grecaptcha.getResponse();
+  if (recaptcha.length === 0) return alert("Please verify reCAPTCHA.");
+
+  await addDoc(collection(db, "contacts2026"), { name, phone, time: new Date() });
 
   statusText.classList.remove("hidden");
   form.reset();
+  grecaptcha.reset();
   loadCount();
 });
